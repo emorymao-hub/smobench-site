@@ -2,7 +2,7 @@
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f8f8;color:#1d1b3f;font:16px/1.5 system-ui,sans-serif}form{width:min(20rem,86vw)}h1{font-size:1.4rem;margin:0 0 .3rem}p{margin:0 0 1rem;color:#55546f}label{display:block;margin-bottom:.3rem}input,button{box-sizing:border-box;width:100%;font:inherit;padding:.6rem .7rem;border-radius:3px;border:1px solid #b9c4c6}button{margin-top:.7rem;background:#1d1b3f;color:#fff;border-color:#1d1b3f;cursor:pointer}#m{min-height:1.5em;margin-top:.7rem;color:#a8325c}</style></head>
 <body><form id="f"><h1>SMOBench preview</h1><p>This preview is not public.</p><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" autofocus required><button>Open</button><div id="m" role="status"></div></form>
 <script>
-const BASE="/smobench-site/",SALT='02807937ee4c844af1cb8a2574e9c133',CHECK='BTlnpf4iQ4rSho6ntJ70eEixZrAH5jGHsapT9o6E',m=document.getElementById('m');
+const BASE="/smobench-site/",SALT='a736ea55c5af632edf0e00e700d25706',CHECK='stWT5ek3k26GdE8MJ4zxz2gZTIMBHvjK7fV2mqBy',m=document.getElementById('m');
 const un=(s)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();m.textContent='Opening…';
  try{ if(!('serviceWorker' in navigator))throw new Error('sw');
@@ -10,7 +10,7 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();m.textContent
   const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(SALT.match(/../g),x=>parseInt(x,16)),iterations:600000},pk,512));
   const aes=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['decrypt']),mac=await crypto.subtle.importKey('raw',b.slice(32),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   const c=un(CHECK);try{await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},aes,c.slice(12))}catch{throw new Error('pw')}
-  await new Promise((r,j)=>{const q=indexedDB.open('lock:'+BASE,1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>j(q.error);q.onsuccess=()=>{const t=q.result.transaction('k','readwrite');t.objectStore('k').put({aes,mac},'k');t.oncomplete=()=>{q.result.close();r()};t.onerror=()=>j(t.error)}});
+  await new Promise((r,j)=>{const q=indexedDB.open('lock:'+BASE+':'+SALT,1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>j(q.error);q.onsuccess=()=>{const t=q.result.transaction('k','readwrite');t.objectStore('k').put({aes,mac},'k');t.oncomplete=()=>{q.result.close();r()};t.onerror=()=>j(t.error)}});
   await navigator.serviceWorker.register(BASE+'sw.js',{scope:BASE});await navigator.serviceWorker.ready;
   if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,3000)});
   location.reload();

@@ -2,7 +2,7 @@
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f8f8;color:#1d1b3f;font:16px/1.5 system-ui,sans-serif}form{width:min(20rem,86vw)}h1{font-size:1.4rem;margin:0 0 .3rem}p{margin:0 0 1rem;color:#55546f}label{display:block;margin-bottom:.3rem}input,button{box-sizing:border-box;width:100%;font:inherit;padding:.6rem .7rem;border-radius:3px;border:1px solid #b9c4c6}button{margin-top:.7rem;background:#1d1b3f;color:#fff;border-color:#1d1b3f;cursor:pointer}#m{min-height:1.5em;margin-top:.7rem;color:#a8325c}</style></head>
 <body><form id="f"><h1>SMOBench preview</h1><p>This preview is not public.</p><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" autofocus required><button>Open</button><div id="m" role="status"></div></form>
 <script>
-const BASE="/smobench-site/",SALT='a736ea55c5af632edf0e00e700d25706',CHECK='ZS1pk0q1wxWLKn/lOwTZrLnwUdF1RcSCO3ZEHk2L',m=document.getElementById('m');
+const BASE="/smobench-site/",SALT='a736ea55c5af632edf0e00e700d25706',CHECK='c03XxhAgbLgzH0bn1xE6GU3AyRoLiiZ/jR2RPLUB',m=document.getElementById('m');
 const un=(s)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();m.textContent='Opening…';
  try{ if(!('serviceWorker' in navigator))throw new Error('sw');
